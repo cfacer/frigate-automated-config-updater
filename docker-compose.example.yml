@@ -1,0 +1,10 @@
+services:
+  frigate-config-updater:
+    image: frigate-config-updater:latest
+    build: .
+    restart: unless-stopped
+    volumes:
+      - ./config.yaml:/config/config.yaml:ro
+    # Use host networking so the container can ping cameras on your local network.
+    # Alternatively, connect to the same Docker network as Frigate and your cameras.
+    network_mode: host

@@ -1,0 +1,19 @@
+frigate:
+  url: "http://frigate:5000"           # Frigate host URL (no trailing slash)
+  # api_key: "your_api_key_here"       # Uncomment if Frigate auth is enabled
+
+cameras:
+  - name: "front_yard_ptz"             # Must match the camera name in your Frigate config exactly
+    check_ips:
+      - "192.168.1.10"                 # Home network IP
+      - "192.168.2.10"                 # Travel router IP
+
+  # Add more cameras as needed:
+  # - name: "another_camera"
+  #   check_ips:
+  #     - "192.168.1.20"
+  #     - "192.168.2.20"
+
+poll_interval_seconds: 180             # How often to check (default: 3 minutes)
+ping_timeout_seconds: 2               # Seconds to wait per ping response
+ping_count: 3                         # Ping attempts before marking an IP unreachable
